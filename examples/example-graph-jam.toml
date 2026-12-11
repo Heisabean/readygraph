@@ -1,0 +1,25 @@
+# A made-up second hackathon, only here to show how ReadyGraph links
+# deadlines that fall close together (CLASHES_WITH). Not a real event.
+
+[hackathon]
+id = "example-graph-jam"
+name = "Example Graph Jam (fictional)"
+contest_start = "2026-11-20T00:00:00Z"
+deadline = "2026-12-13T08:00:00Z"
+where_to_submit = "example.invalid"
+
+[[requirement]]
+id = "readme"
+title = "README with setup steps"
+check = "readme_setup"
+
+[[requirement]]
+id = "repo_public"
+title = "Public repository"
+check = "github_public"
+
+[[criterion]]
+id = "all"
+name = "Overall"
+points = 100
+rewards = ["readme"]

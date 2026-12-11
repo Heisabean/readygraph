@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readygraph"
+version = "0.1.0"
+description = "Hackathon submission readiness as a Relate graph"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = ["relate-db>=1.6.0"]
+
+[project.optional-dependencies]
+ask = ["anthropic"]
+test = ["pytest"]
+
+[project.scripts]
+readygraph = "readygraph.cli:main"
+
+[tool.setuptools]
+packages = ["readygraph"]

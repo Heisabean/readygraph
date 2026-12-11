@@ -1,0 +1,168 @@
+# Relate by Neo4j Hackathon (Devpost), paraphrased from the official rules
+# page for checking purposes. The official rules always win:
+# https://relate.devpost.com/rules
+
+[hackathon]
+id = "relate-2026"
+name = "Relate by Neo4j Hackathon"
+contest_start = "2026-11-12T02:00:00Z"   # Nov 11, 6:00 PM PST
+deadline = "2026-12-12T02:00:00Z"        # Dec 11, 6:00 PM PST
+where_to_submit = "relate.devpost.com (Submit project, then make sure it is not left as a draft)"
+
+[[requirement]]
+id = "public_repo"
+title = "Public GitHub repository"
+check = "github_public"
+why = "Judges open the code from the submission; it has to stay public through judging."
+fix = "Push to GitHub and set the repository to Public (Settings > General > Danger Zone)."
+
+[[requirement]]
+id = "relate_topic"
+title = "Repository tagged with the 'relate' topic"
+check = "github_topic"
+args = { topic = "relate" }
+depends_on = ["public_repo"]
+why = "The rules ask for the relate topic (relate-neo4j-hackathon is also suggested)."
+fix = "On the repo page, click the gear next to About and add the topics relate and relate-neo4j-hackathon."
+
+[[requirement]]
+id = "description"
+title = "README explains what the project does"
+check = "readme_intro"
+fix = "Start the README with a title and a paragraph on the problem, who it helps and how."
+
+[[requirement]]
+id = "setup"
+title = "README has setup and run steps"
+check = "readme_setup"
+fix = "Add a Quick start section with the exact commands a judge runs."
+
+[[requirement]]
+id = "relate_version"
+title = "README states the Relate version"
+check = "readme_regex"
+args = { pattern = 'relate(-db)?[^\n]{0,40}?\b\d+\.\d+(\.\d+)?', what = "Relate version" }
+fix = "Say which Relate version you built and tested with, e.g. 'relate-db 1.6.0'."
+
+[[requirement]]
+id = "storage_mode"
+title = "README states the storage mode"
+check = "readme_regex"
+args = { pattern = '(in-memory|:memory:|single[- ]file|\.rl\b|directory store)', what = "storage mode" }
+fix = "Say whether Relate runs in memory, in a directory or in a single .rl file."
+
+[[requirement]]
+id = "uses_relate"
+title = "Code actually runs Relate"
+check = "relate_in_code"
+why = "Entries that only contain prompts are not considered; Relate has to run."
+fix = "Import and query Relate from your code (Python: import relate; db = relate.connect(...))."
+
+[[requirement]]
+id = "capabilities"
+title = "Relate capabilities used are disclosed"
+check = "readme_regex"
+args = { pattern = '^#+.*relate.*(capabilit|features? used|how .*uses? relate)', what = "Relate capabilities section" }
+depends_on = ["uses_relate"]
+fix = "Add a section listing which Relate features the project uses and where."
+
+[[requirement]]
+id = "demo"
+title = "Demo video (or working demo link) in the README"
+check = "readme_regex"
+args = { pattern = '(youtube\.com/watch|youtu\.be/|vimeo\.com/\d|loom\.com/share)', what = "demo video link" }
+fix = "Upload the demo publicly (YouTube unlisted is fine) and link it in the README and on Devpost."
+
+[[requirement]]
+id = "video_length"
+title = "Video is 2 minutes or less and plays without login or payment"
+check = "manual"
+args = { ask = "Open the video in a private window: it must play without signing in and run 2:00 or less." }
+depends_on = ["demo"]
+fix = "Trim to 2:00 and set visibility to Public or Unlisted."
+
+[[requirement]]
+id = "ai_disclosure"
+title = "AI tools used are disclosed"
+check = "readme_regex"
+args = { pattern = '^#+.*\bAI\b.*(use|tool|disclos|assist)', what = "AI use section" }
+fix = "Add a section naming the AI tools used to build the project and what they did."
+
+[[requirement]]
+id = "tools_disclosure"
+title = "Third-party tools and libraries are disclosed"
+check = "readme_regex"
+args = { pattern = '^#+.*(third[- ]party|built with|dependencies|credits)', what = "third-party tools section" }
+fix = "List the libraries, APIs and services the project depends on."
+
+[[requirement]]
+id = "no_secrets"
+title = "No real API keys or .env files committed"
+check = "no_secrets"
+fix = "Remove the key, rotate it at the provider, and ship a .env.example with placeholders instead."
+
+[[requirement]]
+id = "key_instructions"
+title = "If an API key is needed, README says which provider, model and where to put it"
+check = "key_instructions"
+depends_on = ["no_secrets"]
+fix = "Name the provider and model in the README and point to the variable in .env.example."
+
+[[requirement]]
+id = "new_work"
+title = "Work started during the contest period"
+check = "started_after"
+fix = "If you reused earlier code, add a 'Prior work' section saying what existed before Nov 11."
+
+[[requirement]]
+id = "submitted"
+title = "Devpost entry submitted (not a draft) with team members added"
+check = "manual"
+args = { ask = "On Devpost, the project page should show Submitted, with every team member (1-4) on it." }
+depends_on = ["public_repo", "demo", "description"]
+fix = "Finish the Devpost form and press Submit before the deadline."
+
+[[requirement]]
+id = "store_committed"
+title = "A Relate store is included so judges can open the graph"
+severity = "recommended"
+check = "relate_store"
+fix = "Commit a small .rl file (or store directory) with sample data."
+
+[[requirement]]
+id = "license"
+title = "Open source license"
+severity = "recommended"
+check = "file_exists"
+args = { any_of = ["LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"] }
+fix = "Add an MIT or Apache-2.0 LICENSE file."
+
+[[criterion]]
+id = "relate"
+name = "Use of Relate & connected context"
+points = 30
+rewards = ["uses_relate", "capabilities", "storage_mode", "store_committed"]
+
+[[criterion]]
+id = "functionality"
+name = "Functionality"
+points = 25
+rewards = ["setup", "demo", "no_secrets", "key_instructions"]
+
+[[criterion]]
+id = "usefulness"
+name = "Usefulness"
+points = 20
+rewards = ["description", "demo"]
+
+[[criterion]]
+id = "documentation"
+name = "Documentation"
+points = 15
+rewards = ["setup", "relate_version", "ai_disclosure", "tools_disclosure"]
+
+[[criterion]]
+id = "creativity"
+name = "Creativity"
+points = 10
+rewards = ["description", "demo"]
