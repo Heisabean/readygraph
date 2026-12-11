@@ -4,7 +4,7 @@ ReadyGraph tells you, before the deadline, whether a hackathon project is actual
 
 It was built for the Relate by Neo4j Hackathon and checks itself against that hackathon's rules.
 
-**Demo video:** _link added after recording_
+**Demo video:** https://youtu.be/RKlpWxzdFmI (1:24)
 
 ## Why a graph
 
@@ -119,7 +119,7 @@ Add another hackathon by writing a TOML file in the same shape and running `read
 
 ## AI tools used
 
-This project was written with Claude (Anthropic), used through Claude Code, at the author's direction: it drafted the code, the rules file, the tests and this README, and the author reviewed and ran them. The optional `ask` command calls the Claude API at runtime, as described above.
+This project was written with Claude (Anthropic), used through Claude Code, at the author's direction: it drafted the code, the rules file, the tests and this README, and the author reviewed and ran them. The optional `ask` command calls the Claude API at runtime, as described above. The demo video was also assembled with Claude, through Claude Code, from this README and the real terminal output, and its narration is an ElevenLabs text-to-speech voice.
 
 ## Built with (third-party tools)
 
