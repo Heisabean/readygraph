@@ -1,6 +1,6 @@
 # Devpost submission text
 
-Paste each part into the matching Devpost field. Replace the two links once they exist.
+Paste each part into the matching Devpost field.
 
 **Project name:** ReadyGraph
 
@@ -8,7 +8,7 @@ Paste each part into the matching Devpost field. Replace the two links once they
 
 **Links:**
 - GitHub: https://github.com/Heisabean/readygraph
-- Demo video: <YouTube or Vimeo link, 2:00 or less, public or unlisted>
+- Demo video: https://youtu.be/RKlpWxzdFmI
 
 ## Inspiration
 
@@ -58,7 +58,7 @@ python, relate, cypher, anthropic, claude, github-api, toml
 
 ## AI tools used
 
-The code, rules file, tests and docs were written with Claude (Anthropic), used through Claude Code, at the author's direction; the author reviewed and ran them. The optional `ask` command calls the Claude API at runtime.
+The code, rules file, tests and docs were written with Claude (Anthropic), used through Claude Code, at the author's direction; the author reviewed and ran them. The optional `ask` command calls the Claude API at runtime. The demo video was also assembled with Claude, through Claude Code, from the README and the real terminal output, and its narration is an ElevenLabs text-to-speech voice.
 
 ## Relate capabilities used
 
